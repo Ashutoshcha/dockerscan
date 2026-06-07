@@ -1,0 +1,39 @@
+version: "3.8"
+
+services:
+
+  # ── Quick scan (ports 1-1024) ─────────────────────────────────────────────
+  portscan:
+    build: .
+    image: dockerscan:latest
+    environment:
+      TARGET: "scanme.nmap.org"   # Change this to your target
+      START_PORT: "1"
+      END_PORT: "1024"
+      THREADS: "150"
+      GRAB_BANNERS: "true"
+      TIMEOUT: "1.0"
+
+  # ── Full scan (all 65535 ports) ───────────────────────────────────────────
+  fullscan:
+    build: .
+    image: dockerscan:latest
+    environment:
+      TARGET: "scanme.nmap.org"
+      START_PORT: "1"
+      END_PORT: "65535"
+      THREADS: "300"
+      GRAB_BANNERS: "false"   # Faster without banners
+      TIMEOUT: "0.8"
+
+  # ── Web ports only ─────────────────────────────────────────────────────────
+  webscan:
+    build: .
+    image: dockerscan:latest
+    environment:
+      TARGET: "scanme.nmap.org"
+      START_PORT: "80"
+      END_PORT: "8443"
+      THREADS: "50"
+      GRAB_BANNERS: "true"
+      TIMEOUT: "1.5"
